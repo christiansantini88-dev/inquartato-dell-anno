@@ -1,0 +1,22 @@
+{
+  "sprites": {
+    "background": "/assets/sprites/background.png",
+    "player": "/assets/sprites/player.png",
+    "lasagna": "/assets/sprites/foods/lasagna.png",
+    "torta": "/assets/sprites/foods/torta.png",
+    "pizza": "/assets/sprites/foods/pizza.png",
+    "ciambella": "/assets/sprites/foods/ciambella.png",
+    "patatine": "/assets/sprites/foods/patatine.png",
+    "insalata": "/assets/sprites/foods/insalata.png",
+    "broccoli": "/assets/sprites/foods/broccoli.png",
+    "mela": "/assets/sprites/foods/mela.png"
+  },
+  "audio": {
+    "eatFat": ["/assets/audio/eat-fat.mp3", "/assets/audio/eat-fat.wav", "/assets/audio/eat-fat.ogg"],
+    "eatHealthy": ["/assets/audio/eat-healthy.mp3", "/assets/audio/eat-healthy.wav", "/assets/audio/eat-healthy.ogg"],
+    "win": ["/assets/audio/win.mp3", "/assets/audio/win.wav", "/assets/audio/win.ogg"],
+    "start": ["/assets/audio/start.mp3", "/assets/audio/start.wav", "/assets/audio/start.ogg"],
+    "ui": ["/assets/audio/ui.mp3", "/assets/audio/ui.wav", "/assets/audio/ui.ogg"],
+    "pause": ["/assets/audio/pause.mp3", "/assets/audio/pause.wav", "/assets/audio/pause.ogg"]
+  }
+}
