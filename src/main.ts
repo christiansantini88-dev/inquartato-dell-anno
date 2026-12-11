@@ -114,6 +114,7 @@ const ctx = canvas.getContext('2d');
 if (!ctx) {
     throw new Error('Canvas 2D non supportato');
 }
+const context: CanvasRenderingContext2D = ctx;
 
 const menuOverlay = document.getElementById('menu-overlay') as HTMLDivElement;
 const pauseOverlay = document.getElementById('pause-overlay') as HTMLDivElement;
@@ -285,33 +286,33 @@ function resizeCanvas(): void {
     view = computeLogicalSize(rect.width, rect.height);
     canvas.width = view.w;
     canvas.height = view.h;
-    ctx.imageSmoothingEnabled = false;
+    context.imageSmoothingEnabled = false;
 }
 
 function renderScene(g: Game, v: LogicalView): void {
-    ctx.save();
+    context.save();
     if (g.shake > 0.2) {
         const dx = Math.round((Math.random() * 2 - 1) * g.shake);
         const dy = Math.round((Math.random() * 2 - 1) * g.shake);
-        ctx.translate(dx, dy);
+        context.translate(dx, dy);
     }
 
     // Sfondo
     const bgImg = assets.images.background;
     if (bgImg) {
-        ctx.drawImage(bgImg, 0, 0, v.w, v.h);
+        context.drawImage(bgImg, 0, 0, v.w, v.h);
     } else {
-        ctx.fillStyle = PAL.night;
-        ctx.fillRect(0, 0, v.w, v.h);
+        context.fillStyle = PAL.night;
+        context.fillRect(0, 0, v.w, v.h);
     }
 
     // Corsia attiva
     const left = laneLeft(g.laneWidth);
-    ctx.fillStyle = PAL.lane;
-    ctx.fillRect(left, HUD_HEIGHT, g.laneWidth, v.h - HUD_HEIGHT);
-    ctx.fillStyle = PAL.laneLit;
-    ctx.fillRect(left, HUD_HEIGHT, 3, v.h - HUD_HEIGHT);
-    ctx.fillRect(left + g.laneWidth - 3, HUD_HEIGHT, 3, v.h - HUD_HEIGHT);
+    context.fillStyle = PAL.lane;
+    context.fillRect(left, HUD_HEIGHT, g.laneWidth, v.h - HUD_HEIGHT);
+    context.fillStyle = PAL.laneLit;
+    context.fillRect(left, HUD_HEIGHT, 3, v.h - HUD_HEIGHT);
+    context.fillRect(left + g.laneWidth - 3, HUD_HEIGHT, 3, v.h - HUD_HEIGHT);
 
     // Cibi che cadono
     for (const food of g.foods) {
@@ -319,9 +320,9 @@ function renderScene(g: Game, v: LogicalView): void {
         const drawY = Math.round(food.y * v.h - 17);
         const customImg = assets.images[food.def.id];
         if (customImg) {
-            ctx.drawImage(customImg, drawX, drawY, 34, 34);
+            context.drawImage(customImg, drawX, drawY, 34, 34);
         } else {
-            drawFoodArt(ctx, food.def.id, drawX, drawY, 34);
+            drawFoodArt(context, food.def.id, drawX, drawY, 34);
         }
     }
 
@@ -332,9 +333,9 @@ function renderScene(g: Game, v: LogicalView): void {
     const playerImg = assets.images.player;
     if (playerImg) {
         const pw = Math.round(visualW * (1 + (g.pop - 1) * 0.45));
-        ctx.drawImage(playerImg, Math.round(g.player.x - pw / 2), feetY - PLAYER_HEIGHT, pw, PLAYER_HEIGHT);
+        context.drawImage(playerImg, Math.round(g.player.x - pw / 2), feetY - PLAYER_HEIGHT, pw, PLAYER_HEIGHT);
     } else {
-        drawMascot(ctx, g.player.x, feetY, visualW, {
+        drawMascot(context, g.player.x, feetY, visualW, {
             moving: g.player.moving,
             pop: g.pop,
             facing: g.player.facing,
@@ -348,33 +349,33 @@ function renderScene(g: Game, v: LogicalView): void {
     // Particelle
     for (const p of g.particles) {
         const alpha = clamp(p.life / p.max, 0, 1);
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = p.color;
-        ctx.fillRect(Math.round(p.x - p.size / 2), Math.round(p.y * v.h - p.size / 2), p.size, p.size);
+        context.globalAlpha = alpha;
+        context.fillStyle = p.color;
+        context.fillRect(Math.round(p.x - p.size / 2), Math.round(p.y * v.h - p.size / 2), p.size, p.size);
     }
-    ctx.globalAlpha = 1;
+    context.globalAlpha = 1;
 
     // Popup kg
-    ctx.font = 'bold 11px monospace';
-    ctx.textAlign = 'center';
+    context.font = 'bold 11px monospace';
+    context.textAlign = 'center';
     for (const pop of g.popups) {
         const alpha = clamp(pop.life / pop.max, 0, 1);
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = PAL.ink;
-        ctx.fillText(pop.text, Math.round(pop.x) + 1, Math.round(pop.y * v.h) + 1);
-        ctx.fillStyle = pop.color;
-        ctx.fillText(pop.text, Math.round(pop.x), Math.round(pop.y * v.h));
+        context.globalAlpha = alpha;
+        context.fillStyle = PAL.ink;
+        context.fillText(pop.text, Math.round(pop.x) + 1, Math.round(pop.y * v.h) + 1);
+        context.fillStyle = pop.color;
+        context.fillText(pop.text, Math.round(pop.x), Math.round(pop.y * v.h));
     }
-    ctx.globalAlpha = 1;
+    context.globalAlpha = 1;
 
     // HUD in alto
-    ctx.fillStyle = PAL.hud;
-    ctx.fillRect(0, 0, v.w, HUD_HEIGHT);
-    ctx.fillStyle = PAL.cream;
-    ctx.font = 'bold 10px monospace';
-    ctx.textAlign = 'left';
-    ctx.fillText(`ST ${g.stage.id}: ${g.stage.name.toUpperCase()}`, 8, 16);
-    ctx.fillText(`TEMPO: ${formatTime(g.elapsedMs)}s`, 8, 32);
+    context.fillStyle = PAL.hud;
+    context.fillRect(0, 0, v.w, HUD_HEIGHT);
+    context.fillStyle = PAL.cream;
+    context.font = 'bold 10px monospace';
+    context.textAlign = 'left';
+    context.fillText(`ST ${g.stage.id}: ${g.stage.name.toUpperCase()}`, 8, 16);
+    context.fillText(`TEMPO: ${formatTime(g.elapsedMs)}s`, 8, 32);
 
     // Barra peso in kg verso targetWidth
     const denom = Math.max(1, g.stage.targetWidth - MIN_KG);
@@ -383,29 +384,29 @@ function renderScene(g: Game, v: LogicalView): void {
     const barY = 22;
     const barW = 92;
     const barH = 10;
-    ctx.fillStyle = '#241748';
-    ctx.fillRect(barX, barY, barW, barH);
-    ctx.fillStyle = pct >= 0.8 ? PAL.mint : PAL.gold;
-    ctx.fillRect(barX, barY, Math.round(barW * pct), barH);
-    ctx.strokeStyle = PAL.cream;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(barX, barY, barW, barH);
-    ctx.fillStyle = PAL.gold;
-    ctx.fillText(`KG ${Math.round(currentKg)}/${g.stage.targetWidth}`, barX, 16);
+    context.fillStyle = '#241748';
+    context.fillRect(barX, barY, barW, barH);
+    context.fillStyle = pct >= 0.8 ? PAL.mint : PAL.gold;
+    context.fillRect(barX, barY, Math.round(barW * pct), barH);
+    context.strokeStyle = PAL.cream;
+    context.lineWidth = 1;
+    context.strokeRect(barX, barY, barW, barH);
+    context.fillStyle = PAL.gold;
+    context.fillText(`KG ${Math.round(currentKg)}/${g.stage.targetWidth}`, barX, 16);
 
     // Banner centrale (PRONTO / VIA! / INQUARTATO!)
     if (g.banner) {
-        ctx.fillStyle = 'rgba(12, 8, 24, 0.72)';
-        ctx.fillRect(24, v.h / 2 - 22, v.w - 48, 44);
-        ctx.strokeStyle = PAL.gold;
-        ctx.strokeRect(24, v.h / 2 - 22, v.w - 48, 44);
-        ctx.fillStyle = PAL.gold;
-        ctx.font = 'bold 16px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(g.banner, v.w / 2, v.h / 2 + 6);
+        context.fillStyle = 'rgba(12, 8, 24, 0.72)';
+        context.fillRect(24, v.h / 2 - 22, v.w - 48, 44);
+        context.strokeStyle = PAL.gold;
+        context.strokeRect(24, v.h / 2 - 22, v.w - 48, 44);
+        context.fillStyle = PAL.gold;
+        context.font = 'bold 16px monospace';
+        context.textAlign = 'center';
+        context.fillText(g.banner, v.w / 2, v.h / 2 + 6);
     }
 
-    ctx.restore();
+    context.restore();
 }
 
 async function handleGameEvents(): Promise<void> {
@@ -563,13 +564,13 @@ async function init(): Promise<void> {
     showOverlay('menu');
     requestAnimationFrame(loop);
 }
-function loadImage(src: string): Promise<HTMLImageElement | null> {
-    return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = src;
-    });
-}
+// function loadImage(src: string): Promise<HTMLImageElement | null> {
+//     return new Promise((resolve) => {
+//         const img = new Image();
+//         img.onload = () => resolve(img);
+//         img.onerror = () => resolve(null);
+//         img.src = src;
+//     });
+// }
 
 void init();
